@@ -1,0 +1,97 @@
+test,status,detail
+Baseline 131 rows,PASS,"{'departments': (4, 'a6efaf918e70ebfe9945eca61f23b123'), 'borrowers': (12, '32faa26c083819d9c768cecacc74ddc1'), 'custodians': (3, '0c25c61f16361b3659a041f1ea3c49ea'), 'categories': (5, '0703caeac3c2bc8cd6f2e0f29c849367'), 'equipment': (25, '123364ca30a6ef626228ccdc1bc6281e'), 'borrow_requests': (20, 'fcc824d37a7f6f241e461b2676f81025'), 'borrow_items': (40, 'de7bd5cce8ebd5b9c49dcf027017838b'), 'return_records': (20, '4fa6106331bebc3e7e9287ee0d1bc3a9'), 'borrower_accounts': (2, 'c70de413fab1e42f900454447d9bb291')}"
+admin_demo actual login,PASS,actual=admin_demo; expected=admin_demo
+custodian_demo actual login,PASS,actual=custodian_demo; expected=custodian_demo
+custodian_demo_2 actual login,PASS,actual=custodian_demo_2; expected=custodian_demo_2
+borrower_demo actual login,PASS,actual=borrower_demo; expected=borrower_demo
+borrower_demo_2 actual login,PASS,actual=borrower_demo_2; expected=borrower_demo_2
+admin_demo available view,PASS,actual=13; expected=13
+admin_demo schema creation,PASS,SQLSTATE 42501
+admin_demo direct lifecycle update,PASS,SQLSTATE 42501
+admin_demo direct lifecycle delete,PASS,SQLSTATE 42501
+admin_demo direct lifecycle insert,PASS,SQLSTATE 42501
+admin_demo identity,PASS,actual=2; expected=2
+admin_demo full read borrowers,PASS,actual=12; expected=12
+admin_demo full read borrow_requests,PASS,actual=20; expected=20
+admin_demo full read borrow_items,PASS,actual=40; expected=40
+admin_demo full read return_records,PASS,actual=20; expected=20
+admin_demo staff view,PASS,actual=8; expected=8
+admin_demo submit,PASS,SQLSTATE 42501
+Admin master insert,PASS,
+custodian_demo available view,PASS,actual=13; expected=13
+custodian_demo schema creation,PASS,SQLSTATE 42501
+custodian_demo direct lifecycle update,PASS,SQLSTATE 42501
+custodian_demo direct lifecycle delete,PASS,SQLSTATE 42501
+custodian_demo direct lifecycle insert,PASS,SQLSTATE 42501
+custodian_demo identity,PASS,actual=1; expected=1
+custodian_demo full read borrowers,PASS,actual=12; expected=12
+custodian_demo full read borrow_requests,PASS,actual=20; expected=20
+custodian_demo full read borrow_items,PASS,actual=40; expected=40
+custodian_demo full read return_records,PASS,actual=20; expected=20
+custodian_demo staff view,PASS,actual=8; expected=8
+custodian_demo submit,PASS,SQLSTATE 42501
+custodian_demo master update,PASS,SQLSTATE 42501
+custodian_demo role escalation,PASS,SQLSTATE 42501
+custodian_demo_2 available view,PASS,actual=13; expected=13
+custodian_demo_2 schema creation,PASS,SQLSTATE 42501
+custodian_demo_2 direct lifecycle update,PASS,SQLSTATE 42501
+custodian_demo_2 direct lifecycle delete,PASS,SQLSTATE 42501
+custodian_demo_2 direct lifecycle insert,PASS,SQLSTATE 42501
+custodian_demo_2 identity,PASS,actual=3; expected=3
+custodian_demo_2 full read borrowers,PASS,actual=12; expected=12
+custodian_demo_2 full read borrow_requests,PASS,actual=20; expected=20
+custodian_demo_2 full read borrow_items,PASS,actual=40; expected=40
+custodian_demo_2 full read return_records,PASS,actual=20; expected=20
+custodian_demo_2 staff view,PASS,actual=8; expected=8
+custodian_demo_2 submit,PASS,SQLSTATE 42501
+custodian_demo_2 master update,PASS,SQLSTATE 42501
+custodian_demo_2 role escalation,PASS,SQLSTATE 42501
+borrower_demo available view,PASS,actual=13; expected=13
+borrower_demo schema creation,PASS,SQLSTATE 42501
+borrower_demo direct lifecycle update,PASS,SQLSTATE 42501
+borrower_demo direct lifecycle delete,PASS,SQLSTATE 42501
+borrower_demo direct lifecycle insert,PASS,SQLSTATE 42501
+borrower_demo identity,PASS,actual=1; expected=1
+borrower_demo exact own rows borrowers,PASS,"actual=['{""email"": ""andrea.santos@example.edu"", ""is_active"": true, ""last_name"": ""Santos"", ""first_name"": ""Andrea"", ""borrower_id"": 1, ""borrower_type"": ""student"", ""department_id"": 1, ""borrower_number"": ""STU-0001""}']; expected=['{""email"": ""andrea.santos@example.edu"", ""is_active"": true, ""last_name"": ""Santos"", ""first_name"": ""Andrea"", ""borrower_id"": 1, ""borrower_type"": ""student"", ""department_id"": 1, ""borrower_number"": ""STU-0001""}']"
+borrower_demo exact own rows borrow_requests,PASS,"actual=['{""due_at"": ""2026-09-27T21:23:29.808535+08:00"", ""status"": ""returned"", ""purpose"": ""Capstone presentation rehearsal"", ""request_id"": 1, ""borrower_id"": 1, ""released_at"": ""2026-09-24T21:23:29.808535+08:00"", ""released_by"": 3, ""reviewed_at"": ""2026-09-23T22:23:29.808535+08:00"", ""reviewed_by"": 1, ""completed_at"": ""2026-09-26T21:23:29.808535+08:00"", ""requested_at"": ""2026-09-23T21:23:29.808535+08:00"", ""rejection_reason"": null}', '{""due_at"": ""2026-12-10T21:23:29.808535+08:00"", ""status"": ""released"", ""purpose"": ""Network configuration practice"", ""request_id"": 11, ""borrower_id"": 1, ""released_at"": ""2026-12-03T21:23:29.808535+08:00"", ""released_by"": 3, ""reviewed_at"": ""2026-12-02T22:23:29.808535+08:00"", ""reviewed_by"": 1, ""completed_at"": null, ""requested_at"": ""2026-12-02T21:23:29.808535+08:00"", ""rejection_reason"": null}', '{""due_at"": ""2026-12-27T19:23:29.808535+08:00"", ""status"": ""pending"", ""purpose"": ""Electronics practice session"", ""request_id"": 17, ""borrower_id"": 1, ""released_at"": null, ""released_by"": null, ""reviewed_at"": null, ""reviewed_by"": null, ""completed_at"": null, ""requested_at"": ""2026-12-22T19:23:29.808535+08:00"", ""rejection_reason"": null}']; expected=['{""due_at"": ""2026-09-27T21:23:29.808535+08:00"", ""status"": ""returned"", ""purpose"": ""Capstone presentation rehearsal"", ""request_id"": 1, ""borrower_id"": 1, ""released_at"": ""2026-09-24T21:23:29.808535+08:00"", ""released_by"": 3, ""reviewed_at"": ""2026-09-23T22:23:29.808535+08:00"", ""reviewed_by"": 1, ""completed_at"": ""2026-09-26T21:23:29.808535+08:00"", ""requested_at"": ""2026-09-23T21:23:29.808535+08:00"", ""rejection_reason"": null}', '{""due_at"": ""2026-12-10T21:23:29.808535+08:00"", ""status"": ""released"", ""purpose"": ""Network configuration practice"", ""request_id"": 11, ""borrower_id"": 1, ""released_at"": ""2026-12-03T21:23:29.808535+08:00"", ""released_by"": 3, ""reviewed_at"": ""2026-12-02T22:23:29.808535+08:00"", ""reviewed_by"": 1, ""completed_at"": null, ""requested_at"": ""2026-12-02T21:23:29.808535+08:00"", ""rejection_reason"": null}', '{""due_at"": ""2026-12-27T19:23:29.808535+08:00"", ""status"": ""pending"", ""purpose"": ""Electronics practice session"", ""request_id"": 17, ""borrower_id"": 1, ""released_at"": null, ""released_by"": null, ""reviewed_at"": null, ""reviewed_by"": null, ""completed_at"": null, ""requested_at"": ""2026-12-22T19:23:29.808535+08:00"", ""rejection_reason"": null}']"
+borrower_demo exact own rows borrow_items,PASS,"actual=['{""request_id"": 1, ""equipment_id"": 1, ""borrow_item_id"": 1, ""condition_at_release"": ""good""}', '{""request_id"": 1, ""equipment_id"": 2, ""borrow_item_id"": 2, ""condition_at_release"": ""good""}', '{""request_id"": 11, ""equipment_id"": 14, ""borrow_item_id"": 21, ""condition_at_release"": ""good""}', '{""request_id"": 11, ""equipment_id"": 15, ""borrow_item_id"": 22, ""condition_at_release"": ""good""}', '{""request_id"": 17, ""equipment_id"": 22, ""borrow_item_id"": 34, ""condition_at_release"": null}', '{""request_id"": 17, ""equipment_id"": 7, ""borrow_item_id"": 33, ""condition_at_release"": null}']; expected=['{""request_id"": 1, ""equipment_id"": 1, ""borrow_item_id"": 1, ""condition_at_release"": ""good""}', '{""request_id"": 1, ""equipment_id"": 2, ""borrow_item_id"": 2, ""condition_at_release"": ""good""}', '{""request_id"": 11, ""equipment_id"": 14, ""borrow_item_id"": 21, ""condition_at_release"": ""good""}', '{""request_id"": 11, ""equipment_id"": 15, ""borrow_item_id"": 22, ""condition_at_release"": ""good""}', '{""request_id"": 17, ""equipment_id"": 22, ""borrow_item_id"": 34, ""condition_at_release"": null}', '{""request_id"": 17, ""equipment_id"": 7, ""borrow_item_id"": 33, ""condition_at_release"": null}']"
+borrower_demo exact own rows return_records,PASS,"actual=['{""remarks"": null, ""return_id"": 1, ""received_by"": 1, ""returned_at"": ""2026-09-26T21:23:29.808535+08:00"", ""borrow_item_id"": 1, ""condition_at_return"": ""good""}', '{""remarks"": null, ""return_id"": 2, ""received_by"": 1, ""returned_at"": ""2026-09-26T21:23:29.808535+08:00"", ""borrow_item_id"": 2, ""condition_at_return"": ""good""}']; expected=['{""remarks"": null, ""return_id"": 1, ""received_by"": 1, ""returned_at"": ""2026-09-26T21:23:29.808535+08:00"", ""borrow_item_id"": 1, ""condition_at_return"": ""good""}', '{""remarks"": null, ""return_id"": 2, ""received_by"": 1, ""returned_at"": ""2026-09-26T21:23:29.808535+08:00"", ""borrow_item_id"": 2, ""condition_at_return"": ""good""}']"
+borrower_demo staff view,PASS,SQLSTATE 42501
+borrower_demo identity mapping read,PASS,SQLSTATE 42501
+borrower_demo review,PASS,SQLSTATE 42501
+borrower_demo release,PASS,SQLSTATE 42501
+borrower_demo return,PASS,SQLSTATE 42501
+borrower_demo master update,PASS,SQLSTATE 42501
+borrower_demo role escalation,PASS,SQLSTATE 42501
+borrower_demo_2 available view,PASS,actual=13; expected=13
+borrower_demo_2 schema creation,PASS,SQLSTATE 42501
+borrower_demo_2 direct lifecycle update,PASS,SQLSTATE 42501
+borrower_demo_2 direct lifecycle delete,PASS,SQLSTATE 42501
+borrower_demo_2 direct lifecycle insert,PASS,SQLSTATE 42501
+borrower_demo_2 identity,PASS,actual=2; expected=2
+borrower_demo_2 exact own rows borrowers,PASS,"actual=['{""email"": ""bryan.reyes@example.edu"", ""is_active"": true, ""last_name"": ""Reyes"", ""first_name"": ""Bryan"", ""borrower_id"": 2, ""borrower_type"": ""student"", ""department_id"": 1, ""borrower_number"": ""STU-0002""}']; expected=['{""email"": ""bryan.reyes@example.edu"", ""is_active"": true, ""last_name"": ""Reyes"", ""first_name"": ""Bryan"", ""borrower_id"": 2, ""borrower_type"": ""student"", ""department_id"": 1, ""borrower_number"": ""STU-0002""}']"
+borrower_demo_2 exact own rows borrow_requests,PASS,"actual=['{""due_at"": ""2026-10-03T21:23:29.808535+08:00"", ""status"": ""returned"", ""purpose"": ""Programming laboratory activity"", ""request_id"": 2, ""borrower_id"": 2, ""released_at"": ""2026-09-30T21:23:29.808535+08:00"", ""released_by"": 3, ""reviewed_at"": ""2026-09-29T22:23:29.808535+08:00"", ""reviewed_by"": 1, ""completed_at"": ""2026-10-03T21:23:29.808535+08:00"", ""requested_at"": ""2026-09-29T21:23:29.808535+08:00"", ""rejection_reason"": null}', '{""due_at"": ""2027-01-03T21:23:29.808535+08:00"", ""status"": ""released"", ""purpose"": ""Thesis prototype development"", ""request_id"": 13, ""borrower_id"": 2, ""released_at"": ""2026-12-20T21:23:29.808535+08:00"", ""released_by"": 3, ""reviewed_at"": ""2026-12-19T22:23:29.808535+08:00"", ""reviewed_by"": 1, ""completed_at"": null, ""requested_at"": ""2026-12-19T21:23:29.808535+08:00"", ""rejection_reason"": null}']; expected=['{""due_at"": ""2026-10-03T21:23:29.808535+08:00"", ""status"": ""returned"", ""purpose"": ""Programming laboratory activity"", ""request_id"": 2, ""borrower_id"": 2, ""released_at"": ""2026-09-30T21:23:29.808535+08:00"", ""released_by"": 3, ""reviewed_at"": ""2026-09-29T22:23:29.808535+08:00"", ""reviewed_by"": 1, ""completed_at"": ""2026-10-03T21:23:29.808535+08:00"", ""requested_at"": ""2026-09-29T21:23:29.808535+08:00"", ""rejection_reason"": null}', '{""due_at"": ""2027-01-03T21:23:29.808535+08:00"", ""status"": ""released"", ""purpose"": ""Thesis prototype development"", ""request_id"": 13, ""borrower_id"": 2, ""released_at"": ""2026-12-20T21:23:29.808535+08:00"", ""released_by"": 3, ""reviewed_at"": ""2026-12-19T22:23:29.808535+08:00"", ""reviewed_by"": 1, ""completed_at"": null, ""requested_at"": ""2026-12-19T21:23:29.808535+08:00"", ""rejection_reason"": null}']"
+borrower_demo_2 exact own rows borrow_items,PASS,"actual=['{""request_id"": 13, ""equipment_id"": 17, ""borrow_item_id"": 26, ""condition_at_release"": ""good""}', '{""request_id"": 13, ""equipment_id"": 3, ""borrow_item_id"": 25, ""condition_at_release"": ""good""}', '{""request_id"": 2, ""equipment_id"": 3, ""borrow_item_id"": 3, ""condition_at_release"": ""good""}', '{""request_id"": 2, ""equipment_id"": 4, ""borrow_item_id"": 4, ""condition_at_release"": ""good""}']; expected=['{""request_id"": 13, ""equipment_id"": 17, ""borrow_item_id"": 26, ""condition_at_release"": ""good""}', '{""request_id"": 13, ""equipment_id"": 3, ""borrow_item_id"": 25, ""condition_at_release"": ""good""}', '{""request_id"": 2, ""equipment_id"": 3, ""borrow_item_id"": 3, ""condition_at_release"": ""good""}', '{""request_id"": 2, ""equipment_id"": 4, ""borrow_item_id"": 4, ""condition_at_release"": ""good""}']"
+borrower_demo_2 exact own rows return_records,PASS,"actual=['{""remarks"": null, ""return_id"": 3, ""received_by"": 1, ""returned_at"": ""2026-10-03T21:23:29.808535+08:00"", ""borrow_item_id"": 3, ""condition_at_return"": ""good""}', '{""remarks"": null, ""return_id"": 4, ""received_by"": 1, ""returned_at"": ""2026-10-03T21:23:29.808535+08:00"", ""borrow_item_id"": 4, ""condition_at_return"": ""good""}']; expected=['{""remarks"": null, ""return_id"": 3, ""received_by"": 1, ""returned_at"": ""2026-10-03T21:23:29.808535+08:00"", ""borrow_item_id"": 3, ""condition_at_return"": ""good""}', '{""remarks"": null, ""return_id"": 4, ""received_by"": 1, ""returned_at"": ""2026-10-03T21:23:29.808535+08:00"", ""borrow_item_id"": 4, ""condition_at_return"": ""good""}']"
+borrower_demo_2 staff view,PASS,SQLSTATE 42501
+borrower_demo_2 identity mapping read,PASS,SQLSTATE 42501
+borrower_demo_2 review,PASS,SQLSTATE 42501
+borrower_demo_2 release,PASS,SQLSTATE 42501
+borrower_demo_2 return,PASS,SQLSTATE 42501
+borrower_demo_2 master update,PASS,SQLSTATE 42501
+borrower_demo_2 role escalation,PASS,SQLSTATE 42501
+borrower_demo real submission,PASS,
+borrower_demo_2 real submission,PASS,
+admin_demo lifecycle approve,PASS,
+admin_demo lifecycle release,PASS,
+admin_demo lifecycle return,PASS,
+admin_demo new request hidden from other borrower,PASS,
+custodian_demo lifecycle approve,PASS,
+custodian_demo lifecycle release,PASS,
+custodian_demo lifecycle return,PASS,
+custodian_demo new request hidden from other borrower,PASS,
+custodian_demo_2 lifecycle approve,PASS,
+custodian_demo_2 lifecycle release,PASS,
+custodian_demo_2 lifecycle return,PASS,
+custodian_demo_2 new request hidden from other borrower,PASS,
+All nine tables unchanged by row-content fingerprints,PASS,"{'departments': (4, 'a6efaf918e70ebfe9945eca61f23b123'), 'borrowers': (12, '32faa26c083819d9c768cecacc74ddc1'), 'custodians': (3, '0c25c61f16361b3659a041f1ea3c49ea'), 'categories': (5, '0703caeac3c2bc8cd6f2e0f29c849367'), 'equipment': (25, '123364ca30a6ef626228ccdc1bc6281e'), 'borrow_requests': (20, 'fcc824d37a7f6f241e461b2676f81025'), 'borrow_items': (40, 'de7bd5cce8ebd5b9c49dcf027017838b'), 'return_records': (20, '4fa6106331bebc3e7e9287ee0d1bc3a9'), 'borrower_accounts': (2, 'c70de413fab1e42f900454447d9bb291')}"
