@@ -1,4 +1,4 @@
-Run from Windows PowerShell in this folder. Close other writers to equiptrack_team.
+Run from Windows PowerShell in this folder. Close other writers to equiptrack_db.
 py -m pip install "psycopg[binary]"
 py run_tests.py
 Enter host, port and six passwords privately at prompts. No passwords are saved.

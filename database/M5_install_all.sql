@@ -1,9 +1,9 @@
--- EquipTrack M5.2 | run as postgres in equiptrack_team
+-- EquipTrack M5.2 | run as postgres in equiptrack_db
 BEGIN;
 SET LOCAL search_path = pg_catalog, equiptrack, pg_temp;
 DO $$ BEGIN
- IF current_database() <> 'equiptrack_team' OR session_user <> 'postgres' OR current_user <> 'postgres' THEN
-  RAISE EXCEPTION 'Use postgres in equiptrack_team';
+ IF current_database() <> 'equiptrack_db' OR session_user <> 'postgres' OR current_user <> 'postgres' THEN
+  RAISE EXCEPTION 'Use postgres in equiptrack_db';
  END IF;
 END $$;
 DO $$ BEGIN
@@ -32,8 +32,8 @@ GRANT equip_custodian TO custodian_demo_2 WITH INHERIT TRUE, SET FALSE, ADMIN FA
 GRANT equip_borrower TO borrower_demo WITH INHERIT TRUE, SET FALSE, ADMIN FALSE;
 GRANT equip_borrower TO borrower_demo_2 WITH INHERIT TRUE, SET FALSE, ADMIN FALSE;
 -- 14_privileges.sql
-REVOKE ALL ON DATABASE equiptrack_team FROM PUBLIC;
-GRANT CONNECT ON DATABASE equiptrack_team TO equip_admin, equip_custodian, equip_borrower;
+REVOKE ALL ON DATABASE equiptrack_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE equiptrack_db TO equip_admin, equip_custodian, equip_borrower;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 REVOKE ALL ON SCHEMA equiptrack FROM PUBLIC, equip_admin, equip_custodian, equip_borrower, admin_demo, custodian_demo, custodian_demo_2, borrower_demo, borrower_demo_2;
 GRANT USAGE ON SCHEMA equiptrack TO equip_admin, equip_custodian, equip_borrower;

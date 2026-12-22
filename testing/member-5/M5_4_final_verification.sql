@@ -1,7 +1,7 @@
 -- ============================================================
 -- EquipTrack | Member 5
 -- M5.4 - Final Security Verification
--- Database: equiptrack_team
+-- Database: equiptrack_db
 -- Read-only verification
 -- ============================================================
 
@@ -11,7 +11,7 @@ WITH checks AS (
 
     SELECT 1 AS id,
            'Correct database' AS test,
-           current_database() = 'equiptrack_team' AS passed
+           current_database() = 'equiptrack_db' AS passed
 
     UNION ALL
 

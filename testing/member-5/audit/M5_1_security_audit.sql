@@ -1,7 +1,7 @@
 -- ============================================================
 -- EquipTrack | Member 5
 -- M5.1 - Consolidated Security and RBAC Audit
--- Database: equiptrack_team
+-- Database: equiptrack_db
 -- Schema: equiptrack v1.0
 -- READ-ONLY AUDIT
 -- ============================================================
@@ -10,9 +10,9 @@ BEGIN TRANSACTION READ ONLY;
 
 DO $$
 BEGIN
-    IF current_database() <> 'equiptrack_team' THEN
+    IF current_database() <> 'equiptrack_db' THEN
         RAISE EXCEPTION
-            'Wrong database. Connect to equiptrack_team.';
+            'Wrong database. Connect to equiptrack_db.';
     END IF;
 END;
 $$;

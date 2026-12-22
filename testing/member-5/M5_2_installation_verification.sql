@@ -1,8 +1,8 @@
--- Run as postgres in equiptrack_team after installation.
+-- Run as postgres in equiptrack_db after installation.
 BEGIN READ ONLY;
 SET LOCAL search_path = pg_catalog, public;
 WITH checks(id, test, passed) AS (VALUES
-(1, 'Target database and timezone', (current_database()='equiptrack_team' AND current_setting('TimeZone')='Asia/Manila')),
+(1, 'Target database and timezone', (current_database()='equiptrack_db' AND current_setting('TimeZone')='Asia/Manila')),
 (2, 'departments count', ((SELECT count(*) FROM equiptrack.departments)=4)),
 (3, 'borrowers count', ((SELECT count(*) FROM equiptrack.borrowers)=12)),
 (4, 'custodians count', ((SELECT count(*) FROM equiptrack.custodians)=3)),

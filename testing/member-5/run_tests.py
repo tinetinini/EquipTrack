@@ -1,7 +1,7 @@
 import csv, getpass, sys
 import psycopg
 from psycopg import sql
-DB='equiptrack_team'
+DB='equiptrack_db'
 USERS=['admin_demo','custodian_demo','custodian_demo_2','borrower_demo','borrower_demo_2']
 TABLES=['departments','borrowers','custodians','categories','equipment','borrow_requests','borrow_items','return_records','borrower_accounts']
 results=[]

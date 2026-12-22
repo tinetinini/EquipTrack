@@ -1,6 +1,6 @@
 -- 14_privileges.sql
-REVOKE ALL ON DATABASE equiptrack_team FROM PUBLIC;
-GRANT CONNECT ON DATABASE equiptrack_team TO equip_admin, equip_custodian, equip_borrower;
+REVOKE ALL ON DATABASE equiptrack_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE equiptrack_db TO equip_admin, equip_custodian, equip_borrower;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 REVOKE ALL ON SCHEMA equiptrack FROM PUBLIC, equip_admin, equip_custodian, equip_borrower, admin_demo, custodian_demo, custodian_demo_2, borrower_demo, borrower_demo_2;
 GRANT USAGE ON SCHEMA equiptrack TO equip_admin, equip_custodian, equip_borrower;

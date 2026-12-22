@@ -1,9 +1,9 @@
--- EquipTrack M4.3 | Run entire file as authenticated postgres in equiptrack_team.
+-- EquipTrack M4.3 | Run entire file as authenticated postgres in equiptrack_db.
 -- Test roles/schema/data/grants are transactional. No permanent application grants.
 BEGIN;
 DO $$ BEGIN
- IF current_database() <> 'equiptrack_team' OR session_user <> 'postgres' OR current_user <> 'postgres' THEN
- RAISE EXCEPTION 'Connect to equiptrack_team as postgres'; END IF;
+ IF current_database() <> 'equiptrack_db' OR session_user <> 'postgres' OR current_user <> 'postgres' THEN
+ RAISE EXCEPTION 'Connect to equiptrack_db as postgres'; END IF;
 END $$;
 CREATE ROLE m4test_borrower NOLOGIN;
 CREATE ROLE m4test_custodian NOLOGIN;
