@@ -41,7 +41,7 @@ Borrower submits request
 
 ## Database Architecture
 
-- Official database: equiptrack_team
+- Official database: equiptrack_db
 - Schema: equiptrack
 - Schema version: v1.0
 - Nine core relational tables
